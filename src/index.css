@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="sakura"] {
+  --club-canvas: #FFF8F0;
+  --club-surface: #FFFFFF;
+  --club-surface-soft: #F7DCE5;
+  --club-surface-pink: #F4C6D7;
+  --club-surface-lavender: #E9E0F5;
+  --club-surface-peach: #F9D9C5;
+  --club-border: #EDD4DC;
+  --club-border-strong: #DFB7C6;
+  --club-ink: #493B3B;
+  --club-ink-muted: #6E514B;
+  --club-accent: #C55779;
+  --club-accent-hover: #A94162;
+  --club-accent-soft: #F7DCE5;
+  --club-sage: #4B7A68;
+  --club-sage-soft: #EAF4F0;
+  --club-gold: #A67322;
+  --club-gold-soft: #FBF1DB;
+  --club-shadow: 0 14px 30px -16px rgba(110, 81, 75, 0.22);
+  --club-shadow-soft: 0 6px 18px -8px rgba(110, 81, 75, 0.14);
+}
+
+[data-theme="lavender"] {
+  --club-canvas: #FAF7FE;
+  --club-surface: #FFFFFF;
+  --club-surface-soft: #E9E0F5;
+  --club-surface-pink: #F2DCEA;
+  --club-surface-lavender: #DFD2F2;
+  --club-surface-peach: #F8DFD1;
+  --club-border: #DCD0EC;
+  --club-border-strong: #C6B4DF;
+  --club-ink: #403448;
+  --club-ink-muted: #685574;
+  --club-accent: #7A5BA8;
+  --club-accent-hover: #62458E;
+  --club-accent-soft: #E9E0F5;
+  --club-sage: #4B7A68;
+  --club-sage-soft: #EAF4F0;
+  --club-gold: #A67322;
+  --club-gold-soft: #FBF1DB;
+  --club-shadow: 0 14px 30px -16px rgba(64, 52, 72, 0.22);
+  --club-shadow-soft: 0 6px 18px -8px rgba(64, 52, 72, 0.14);
+}
+
+[data-theme="peach"] {
+  --club-canvas: #FFF8F0;
+  --club-surface: #FFFFFF;
+  --club-surface-soft: #F9D9C5;
+  --club-surface-pink: #F7DCE5;
+  --club-surface-lavender: #EFE6F7;
+  --club-surface-peach: #F6CAB0;
+  --club-border: #EBCDBD;
+  --club-border-strong: #DCBAA6;
+  --club-ink: #493B3B;
+  --club-ink-muted: #6E514B;
+  --club-accent: #C06449;
+  --club-accent-hover: #A14C34;
+  --club-accent-soft: #FBE4D8;
+  --club-sage: #4B7A68;
+  --club-sage-soft: #EAF4F0;
+  --club-gold: #A67322;
+  --club-gold-soft: #FBF1DB;
+  --club-shadow: 0 14px 30px -16px rgba(110, 81, 75, 0.22);
+  --club-shadow-soft: 0 6px 18px -8px rgba(110, 81, 75, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: var(--club-canvas);
+    color: var(--club-ink);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--club-canvas);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(247, 220, 229, 0.55) 0%, transparent 42%),
+      radial-gradient(circle at 88% 12%, rgba(233, 224, 245, 0.55) 0%, transparent 44%),
+      radial-gradient(circle at 80% 90%, rgba(249, 217, 197, 0.4) 0%, transparent 42%);
+    background-attachment: fixed;
+    color: var(--club-ink);
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Fraunces", Georgia, serif;
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--club-accent);
+  }
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.club-card {
+  background-color: var(--club-surface);
+  border: 1.5px solid var(--club-border);
+  border-radius: 1.5rem;
+  box-shadow: var(--club-shadow-soft);
+}
+
+.club-card-soft {
+  background: linear-gradient(145deg, var(--club-surface-soft) 0%, var(--club-canvas) 100%);
+  border: 1.5px solid var(--club-border);
+  border-radius: 1.5rem;
+  box-shadow: var(--club-shadow-soft);
+}
+
+.club-card-lavender {
+  background: linear-gradient(145deg, var(--club-surface-lavender) 0%, var(--club-surface) 100%);
+  border: 1.5px solid var(--club-border);
+  border-radius: 1.5rem;
+  box-shadow: var(--club-shadow-soft);
+}
+
+.club-card-peach {
+  background: linear-gradient(145deg, var(--club-surface-peach) 0%, var(--club-surface) 100%);
+  border: 1.5px solid var(--club-border);
+  border-radius: 1.5rem;
+  box-shadow: var(--club-shadow-soft);
+}
+
+.club-button-primary {
+  background-color: var(--club-accent);
+  color: #FFFFFF;
+  border-radius: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 6px 14px -6px rgba(197, 87, 121, 0.48);
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.club-button-primary:hover:not(:disabled) {
+  background-color: var(--club-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -6px rgba(169, 65, 98, 0.52);
+}
+
+.club-button-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.club-button-secondary {
+  background-color: var(--club-surface);
+  color: var(--club-ink);
+  border: 1.5px solid var(--club-border-strong);
+  border-radius: 0.95rem;
+  font-weight: 600;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.club-button-secondary:hover:not(:disabled) {
+  background-color: var(--club-surface-soft);
+  border-color: var(--club-accent);
+  transform: translateY(-1px);
+}
+
+/* Soft Japanese stationery dot-grid accent for study rooms */
+.paper-dots {
+  background-image: radial-gradient(rgba(223, 183, 198, 0.7) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+
+/* Cute washi tape accent ribbon for stationery cards */
+.washi-tape {
+  position: relative;
+}
+.washi-tape::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.8deg);
+  width: 78px;
+  height: 16px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(244, 198, 215, 0.85),
+    rgba(244, 198, 215, 0.85) 6px,
+    rgba(255, 248, 240, 0.9) 6px,
+    rgba(255, 248, 240, 0.9) 12px
+  );
+  border: 1px solid rgba(110, 81, 75, 0.1);
+  pointer-events: none;
+}
+
+@keyframes clubFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.club-enter {
+  animation: clubFadeRise 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .club-enter {
+    animation: none;
+  }
+  .club-button-primary,
+  .club-button-secondary {
+    transition: none;
+  }
+}

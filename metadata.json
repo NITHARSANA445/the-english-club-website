@@ -1,0 +1,6 @@
+{
+  "name": "THE ENGLISH CLUB",
+  "description": "A cozy, anime-inspired virtual English-learning school to practise listening, speaking, reading, and writing every day.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
